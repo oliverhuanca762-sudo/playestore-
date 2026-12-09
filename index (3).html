@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="NovaForge Games: la plataforma donde encuentras, juegas y compartes los mejores juegos.">
+<meta name="theme-color" content="#0b0b1a">
+<title>NovaForge Games · Juega. Comparte. Gana.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300e5ff'/%3E%3Cstop offset='1' stop-color='%23b517ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 3l25 14.5v29L32 61 7 46.500v-29z' fill='url(%23g)'/%3E%3Cpath d='M35 14L21 35h9l-3 15 15-22h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Sora:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --bg: #0b0b1a;
+  --bg2: #11112a;
+  --card: #15152f;
+  --card-hi: #1c1c3d;
+  --line: rgba(255,255,255,.09);
+  --text: #eceaff;
+  --muted: #9a98c2;
+  --cyan: #00e5ff;
+  --violet: #b517ff;
+  --pink: #ff2e93;
+  --grad: linear-gradient(135deg, var(--cyan), var(--violet) 60%, var(--pink));
+  --f-display: "Orbitron", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Sora", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 40% at 15% -5%, rgba(181,23,255,.22), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(0,229,255,.16), transparent 60%),
+    var(--bg);
+  color: var(--text); font-family: var(--f-body); line-height: 1.55;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.wrap { width: min(100% - 2rem, 74rem); margin-inline: auto; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+img { max-width: 100%; }
+
+/* ---------- Cabecera con logo en la esquina ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11,11,26,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.nav-in { display: flex; align-items: center; gap: 1rem; padding: .7rem 0; }
+.brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--text); flex-shrink: 0; }
+.brand svg { width: 46px; height: 46px; filter: drop-shadow(0 0 10px rgba(0,229,255,.5)); transition: transform .4s ease; }
+.brand:hover svg { transform: rotate(-8deg) scale(1.08); }
+.brand b { display: block; font-family: var(--f-display); font-weight: 900; font-size: 1.25rem; letter-spacing: .08em; line-height: 1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand small { display: block; font-size: .62rem; letter-spacing: .38em; color: var(--muted); text-transform: uppercase; margin-top: .25rem; }
+.nav-search { flex: 1; max-width: 26rem; margin-left: auto; position: relative; }
+.nav-search svg { position: absolute; left: .85rem; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--muted); pointer-events: none; }
+.search {
+  width: 100%; background: var(--bg2); border: 1px solid var(--line); color: var(--text);
+  padding: .7rem 1rem .7rem 2.6rem; border-radius: 999px; font: inherit; font-size: .95rem;
+}
+.search::placeholder { color: var(--muted); }
+.search:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(0,229,255,.15); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 3rem 0 1.5rem; display: grid; gap: 2rem; grid-template-columns: 1.1fr .9fr; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--cyan); font-weight: 600; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--grad); }
+.hero h1 { font-family: var(--f-display); font-weight: 900; font-size: clamp(2rem, 5.4vw, 3.6rem); line-height: 1.05; margin: .8rem 0 1rem; }
+.hero h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: var(--muted); font-size: 1.05rem; max-width: 34rem; margin: 0 0 1.4rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .8rem; }
+.stats { display: flex; gap: 2rem; margin-top: 2rem; }
+.stats div b { display: block; font-family: var(--f-display); font-size: 1.7rem; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stats div span { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 46px; padding: .75rem 1.5rem; border-radius: 12px; border: 0; cursor: pointer;
+  font: 700 .9rem var(--f-body); letter-spacing: .04em; text-decoration: none; color: #fff;
+  background: var(--grad); box-shadow: 0 8px 24px rgba(181,23,255,.35);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,229,255,.35); filter: brightness(1.08); }
+.btn.ghost { background: transparent; border: 1px solid var(--line); box-shadow: none; color: var(--text); }
+.btn.ghost:hover { border-color: var(--cyan); box-shadow: none; color: var(--cyan); }
+.btn.sm { min-height: 40px; padding: .5rem 1rem; font-size: .8rem; border-radius: 10px; }
+
+/* Juego destacado */
+.feat {
+  position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line);
+  background: var(--card); aspect-ratio: 4 / 3; display: grid; align-items: end;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(0,229,255,.12);
+}
+.feat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.feat .ph { position: absolute; inset: 0; background: var(--grad); opacity: .55; display: grid; place-items: center; }
+.feat .ph svg { width: 34%; opacity: .9; }
+.feat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,11,26,.96) 8%, rgba(11,11,26,.1) 65%); }
+.feat-body { position: relative; z-index: 2; padding: 1.4rem; display: grid; gap: .5rem; }
+.badge { justify-self: start; font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; background: var(--pink); color: #fff; }
+.feat h2 { font-family: var(--f-display); font-size: clamp(1.3rem, 3vw, 1.8rem); }
+.feat p { margin: 0; color: #cfcdf0; font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.feat .btn { justify-self: start; margin-top: .3rem; }
+
+/* ---------- Barra de sección ---------- */
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 2.2rem 0 1.2rem; }
+.bar h2 { font-family: var(--f-display); font-size: 1.4rem; display: flex; align-items: center; gap: .7rem; }
+.bar h2 em { font-style: normal; font-size: .8rem; padding: .2rem .65rem; border-radius: 999px; background: var(--card-hi); color: var(--cyan); border: 1px solid var(--line); font-family: var(--f-body); font-weight: 600; }
+.sort { display: flex; gap: .4rem; background: var(--bg2); padding: .3rem; border-radius: 12px; border: 1px solid var(--line); }
+.sort button { background: transparent; border: 0; color: var(--muted); font: 600 .82rem var(--f-body); padding: .5rem .9rem; border-radius: 9px; cursor: pointer; min-height: 38px; }
+.sort button[aria-pressed="true"] { background: var(--card-hi); color: var(--text); box-shadow: inset 0 0 0 1px rgba(0,229,255,.4); }
+
+/* ---------- Tarjetas ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 1.4rem; }
+.card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+  animation: up .5s ease both; transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.card:hover { transform: translateY(-6px); border-color: rgba(0,229,255,.55); box-shadow: 0 18px 40px rgba(0,0,0,.5), 0 0 28px rgba(0,229,255,.12); }
+@keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.thumb { position: relative; aspect-ratio: 16 / 9; background: var(--bg2); overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.card:hover .thumb img { transform: scale(1.07); }
+.thumb .ph { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(135deg, rgba(0,229,255,.2), rgba(181,23,255,.3)); }
+.thumb .ph svg { width: 22%; opacity: .85; }
+.thumb .badge { position: absolute; top: .7rem; left: .7rem; }
+.card-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+.card h3 { font-family: var(--f-display); font-size: 1.1rem; line-height: 1.25; overflow-wrap: anywhere; }
+.card p { margin: 0; color: var(--muted); font-size: .9rem; flex: 1; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.actions { display: flex; gap: .6rem; margin-top: .4rem; }
+.actions .btn { flex: 1; }
+
+/* ---------- Esqueletos y estados ---------- */
+.skel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 0 0 1.2rem; overflow: hidden; display: grid; gap: .8rem; }
+.skel i { display: block; margin-inline: 1.2rem; border-radius: 8px; background: linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.1) 50%, rgba(255,255,255,.04) 75%); background-size: 200% 100%; animation: sh 1.3s linear infinite; }
+.skel .a { margin: 0; border-radius: 0; aspect-ratio: 16 / 9; } .skel .b { height: 1.3rem; width: 65%; } .skel .c { height: .8rem; } .skel .d { height: 2.4rem; }
+@keyframes sh { to { background-position: -200% 0; } }
+.state { grid-column: 1 / -1; text-align: center; padding: 3.5rem 1rem; border: 1px dashed var(--line); border-radius: 18px; }
+.state .ico { font-size: 2.6rem; }
+.state p { color: var(--muted); margin: .6rem 0 1.2rem; }
+.state.err p { color: #ff7a9c; }
+
+/* ---------- Pie ---------- */
+footer { margin-top: 4rem; border-top: 1px solid var(--line); background: rgba(0,0,0,.25); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.8rem 0; color: var(--muted); font-size: .88rem; }
+.foot .brand svg { width: 34px; height: 34px; }
+.foot .brand b { font-size: 1rem; }
+
+/* ---------- Pantalla de carga ---------- */
+.loader {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem;
+  background: radial-gradient(ellipse at 50% 40%, rgba(181,23,255,.25), transparent 60%), var(--bg);
+  transition: opacity .6s ease, visibility .6s; animation: failsafe .01s 14s forwards;
+}
+.loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+@keyframes failsafe { to { opacity: 0; visibility: hidden; } }
+.loader-in { display: grid; justify-items: center; gap: 1.2rem; text-align: center; }
+.loader svg.logo { width: 110px; height: 110px; filter: drop-shadow(0 0 22px rgba(0,229,255,.6)); animation: float 2s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px) scale(1.05); } }
+.loader h2 { font-family: var(--f-display); font-weight: 900; letter-spacing: .12em; font-size: clamp(1.6rem, 7vw, 2.4rem); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pbar { width: min(72vw, 18rem); height: 6px; border-radius: 99px; background: var(--card-hi); overflow: hidden; }
+.pbar i { display: block; height: 100%; width: 0; background: var(--grad); transition: width .3s ease-out; border-radius: 99px; }
+.loader p { margin: 0; color: var(--muted); font-size: .85rem; min-height: 1.4em; }
+
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: 1fr; padding-top: 2rem; }
+  .nav-in { flex-wrap: wrap; }
+  .nav-search { max-width: none; flex-basis: 100%; order: 3; margin-left: 0; }
+  .brand small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card, .skel i, .loader svg.logo { animation: none; }
+  .card:hover, .btn:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Símbolo del logo reutilizable -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00e5ff"/><stop offset=".6" stop-color="#b517ff"/><stop offset="1" stop-color="#ff2e93"/>
+    </linearGradient>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <path d="M32 3l25 14.5v29L32 61 7 46.5v-29z" fill="url(#lg)"/>
+      <path d="M32 9l20 11.5v23L32 55 12 43.5v-23z" fill="#0b0b1a" opacity=".55"/>
+      <path d="M35.500 13L20 35h10l-3.500 16L44 28H34z" fill="#fff"/>
+    </symbol>
+    <symbol id="pad" viewBox="0 0 24 24">
+      <path fill="#fff" d="M7 6h10a5 5 0 0 1 4.900 4l.9 5a3 3 0 0 1-5.300 2.400L15.500 16h-7L6.500 17.400A3 3 0 0 1 1.200 15l.9-5A5 5 0 0 1 7 6zm.2 3v1.500H5.700V12h1.500v1.500h1.500V12h1.500v-1.500H8.700V9zm8.300.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2.200 2.300a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Pantalla de carga -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader-in">
+    <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
+    <h2>NOVAFORGE</h2>
+    <div class="pbar" aria-hidden="true"><i id="fill"></i></div>
+    <p id="lmsg">Encendiendo motores…</p>
+  </div>
+</div>
+
+<!-- Cabecera -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#" aria-label="NovaForge Games, inicio">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span><b>NOVAFORGE</b><small>Games Studio</small></span>
+    </a>
+    <label class="nav-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>
+      <input class="search" id="search" type="search" placeholder="Buscar un juego…" aria-label="Buscar un juego" autocomplete="off">
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="heroT">
+    <div>
+      <span class="eyebrow">Plataforma de juegos</span>
+      <h1 id="heroT">Elige tu juego. <span>Juega al instante.</span></h1>
+      <p>Todos los juegos de NovaForge en un solo lugar. Ábrelos con un clic o copia el enlace para retar a tus amigos.</p>
+      <div class="cta-row">
+        <a class="btn" href="#juegos">Ver todos los juegos</a>
+        <button class="btn ghost" id="randomBtn" type="button">🎲 Sorpréndeme</button>
+      </div>
+      <div class="stats">
+        <div><b id="statCount">0</b><span>Juegos</span></div>
+        <div><b>100%</b><span>Gratis</span></div>
+        <div><b>0</b><span>Descargas</span></div>
+      </div>
+    </div>
+    <div id="featBox" aria-live="polite"></div>
+  </section>
+
+  <section id="juegos" aria-labelledby="salonT">
+    <div class="bar">
+      <h2 id="salonT">Todos los juegos <em id="count">0</em></h2>
+      <div class="sort" role="group" aria-label="Ordenar juegos">
+        <button type="button" data-sort="new" aria-pressed="true">Más nuevos</button>
+        <button type="button" data-sort="az" aria-pressed="false">A–Z</button>
+      </div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#" aria-label="NovaForge Games">
+      <svg aria-hidden="true"><use href="#logo"/></svg>
+      <span><b>NOVAFORGE</b></span>
+    </a>
+    <span>© <span id="year"></span> NovaForge Games Studio. Hecho para jugadores.</span>
+  </div>
+</footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+  import { initializeFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCK618m-4e5EBpPoTIrwyTRPxUlTsXdZ4k",
+    authDomain: "appstor-21dc6.firebaseapp.com",
+    projectId: "appstor-21dc6",
+    storageBucket: "appstor-21dc6.firebasestorage.app",
+    messagingSenderId: "28455840890",
+    appId: "1:28455840890:web:ce7f9adfa7204dc3b41fc3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  // Long polling: evita "DataCloneError: AbortSignal could not be cloned"
+  const db = initializeFirestore(app, { experimentalForceLongPolling: true, useFetchStreams: false });
+
+  const $ = (id) => document.getElementById(id);
+  const grid = $('grid'), loader = $('loader'), fill = $('fill'), lmsg = $('lmsg');
+  const countEl = $('count'), statCount = $('statCount'), search = $('search'), featBox = $('featBox');
+  let games = [], sortMode = 'new';
+  $('year').textContent = new Date().getFullYear();
+
+  /* ---------- Barra de progreso ---------- */
+  const msgs = ['Encendiendo motores…', 'Cargando el catálogo…', 'Preparando los mandos…', '¡Casi listo!'];
+  let pct = 0, ticker;
+  function setPct(p) {
+    pct = p; fill.style.width = p + '%';
+    lmsg.textContent = msgs[Math.min(msgs.length - 1, Math.floor(p / 26))];
+  }
+  ticker = setInterval(() => { if (pct < 90) setPct(Math.min(90, pct + 2 + Math.random() * 6)); }, 150);
+  function hideLoader() {
+    clearInterval(ticker); setPct(100);
+    setTimeout(() => { loader.classList.add('done'); setTimeout(() => { loader.hidden = true; }, 700); }, 350);
+  }
+
+  /* ---------- Utilidades ---------- */
+  const isHttps = (v) => { try { return new URL(v).protocol === 'https:'; } catch { return false; } };
+  function mk(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+  function padIcon() {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<use href="#pad"/>';
+    return s;
+  }
+  function picture(g, cls) {
+    const holder = mk('div', cls);
+    const ph = () => { const d = mk('div', 'ph'); d.appendChild(padIcon()); return d; };
+    if (g.img && isHttps(g.img)) {
+      const img = document.createElement('img');
+      img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer'; img.src = g.img;
+      img.addEventListener('error', () => img.replaceWith(ph()));
+      holder.appendChild(img);
+    } else holder.appendChild(ph());
+    return holder;
+  }
+  async function copyText(text, btn) {
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const t = document.createElement('textarea');
+      t.value = text; t.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch {}
+      t.remove();
+    }
+    const old = btn.textContent;
+    btn.textContent = '¡Copiado!';
+    setTimeout(() => { btn.textContent = old; }, 1500);
+  }
+
+  /* ---------- Render ---------- */
+  function showSkeletons() {
+    grid.innerHTML = '';
+    for (let i = 0; i < 6; i++) {
+      const s = mk('div', 'skel');
+      s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = '<i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i>';
+      grid.appendChild(s);
+    }
+  }
+  function showState(icon, text, isErr, withRetry) {
+    grid.innerHTML = '';
+    const box = mk('div', 'state' + (isErr ? ' err' : ''));
+    box.append(mk('div', 'ico', icon), mk('p', '', text));
+    if (withRetry) {
+      const b = mk('button', 'btn', 'Reintentar');
+      b.type = 'button'; b.addEventListener('click', () => init(false));
+      box.appendChild(b);
+    }
+    grid.appendChild(box);
+  }
+
+  function card(g, i, isNew) {
+    const art = mk('article', 'card');
+    art.style.animationDelay = Math.min(i, 10) * 55 + 'ms';
+    const thumb = picture(g, 'thumb');
+    if (isNew) thumb.prepend(mk('span', 'badge', 'Nuevo'));
+    const body = mk('div', 'card-body');
+    body.append(mk('h3', '', g.name), mk('p', '', g.desc || 'Un juego creado por NovaForge. ¡Atrévete a probarlo!'));
+
+    const actions = mk('div', 'actions');
+    const play = mk('a', 'btn sm', '▶ Jugar');
+    play.href = g.url; play.target = '_blank'; play.rel = 'noopener noreferrer';
+    const cp = mk('button', 'btn ghost sm', 'Copiar enlace');
+    cp.type = 'button'; cp.addEventListener('click', () => copyText(g.url, cp));
+    actions.append(play, cp);
+    body.appendChild(actions);
+    art.append(thumb, body);
+    return art;
+  }
+
+  function renderFeatured() {
+    featBox.innerHTML = '';
+    if (!games.length) return;
+    const g = games[0];
+    const f = mk('div', 'feat');
+    if (g.img && isHttps(g.img)) {
+      const img = document.createElement('img');
+      img.alt = ''; img.referrerPolicy = 'no-referrer'; img.src = g.img;
+      img.addEventListener('error', () => img.remove());
+      f.appendChild(img);
+    }
+    const ph = mk('div', 'ph'); ph.appendChild(padIcon()); f.prepend(ph);
+    const body = mk('div', 'feat-body');
+    const play = mk('a', 'btn sm', '▶ Jugar ahora');
+    play.href = g.url; play.target = '_blank'; play.rel = 'noopener noreferrer';
+    body.append(mk('span', 'badge', 'Destacado'), mk('h2', '', g.name), mk('p', '', g.desc || 'Nuestro lanzamiento más reciente.'), play);
+    f.appendChild(body);
+    featBox.appendChild(f);
+  }
+
+  function render() {
+    countEl.textContent = games.length;
+    statCount.textContent = games.length;
+    const q = search.value.trim().toLowerCase();
+    let list = q ? games.filter(g => (g.name + ' ' + (g.desc || '')).toLowerCase().includes(q)) : games.slice();
+    if (sortMode === 'az') list.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+
+    if (!games.length) return showState('🎮', 'Aún no hay juegos. ¡Pronto llegarán nuevos lanzamientos!', false, false);
+    if (!list.length) return showState('🔍', 'Ningún juego coincide con tu búsqueda.', false, false);
+
+    const newIds = new Set(games.slice(0, 3).map(g => g.id));
+    grid.innerHTML = '';
+    list.forEach((g, i) => grid.appendChild(card(g, i, newIds.has(g.id))));
+  }
+
+  search.addEventListener('input', render);
+  document.querySelectorAll('.sort button').forEach(b => b.addEventListener('click', () => {
+    sortMode = b.dataset.sort;
+    document.querySelectorAll('.sort button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  }));
+  $('randomBtn').addEventListener('click', () => {
+    if (!games.length) return;
+    const g = games[Math.floor(Math.random() * games.length)];
+    window.open(g.url, '_blank', 'noopener,noreferrer');
+  });
+
+  /* ---------- Carga de datos ---------- */
+  async function fetchGames() {
+    const snap = await withTimeout(getDocs(collection(db, 'games')), 15000);
+    const list = [];
+    snap.forEach((d) => {
+      const x = d.data();
+      if (x.name && isHttps(x.url)) list.push({ id: d.id, ...x });
+    });
+    list.sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0));
+    return list;
+  }
+
+  async function init(first) {
+    showSkeletons();
+    const minWait = first ? new Promise(r => setTimeout(r, 1800)) : Promise.resolve();
+    try {
+      const [list] = await Promise.all([fetchGames(), minWait]);
+      games = list;
+      renderFeatured();
+      render();
+    } catch (err) {
+      console.error('Error cargando juegos:', err);
+      await minWait;
+      showState('⚠️', 'No se pudieron cargar los juegos. Revisa tu conexión e intenta de nuevo.', true, true);
+    }
+    if (first) hideLoader();
+  }
+
+  init(true);
+</script>
+</body>
+</html>
